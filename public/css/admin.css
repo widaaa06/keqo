@@ -143,6 +143,50 @@ a {
     outline: 3px solid rgba(79, 70, 229, 0.10);
 }
 
+.password-input {
+    position: relative;
+}
+
+.password-input input {
+    padding-right: 46px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--mute);
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--ink);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 1px;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.password-toggle[aria-pressed="true"] .password-eye-open,
+.password-toggle[aria-pressed="false"] .password-eye-closed {
+    display: none;
+}
+
 .err,
 .flash-err {
     min-height: 21px;
@@ -931,4 +975,85 @@ dd {
         scroll-behavior: auto !important;
         transition: none !important;
     }
+}
+
+.office-preview {
+    display: grid;
+    gap: 14px;
+}
+
+.office-preview-note,
+.office-preview-status {
+    margin: 0;
+    color: var(--mute);
+}
+
+.office-preview-status[role="alert"] {
+    color: var(--bad);
+}
+
+.office-preview-document,
+.pptx-slide {
+    min-width: 0;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    padding: 18px;
+}
+
+.office-preview-document .docx-wrapper {
+    margin: -18px;
+    padding: 24px;
+}
+
+.office-preview-document h3 {
+    margin: 20px 0 10px;
+}
+
+.office-sheet {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background: var(--paper);
+}
+
+.office-sheet td {
+    max-width: 360px;
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.office-sheet tr:nth-child(even) {
+    background: #f8f9fc;
+}
+
+.pptx-preview {
+    display: grid;
+    gap: 12px;
+}
+
+.pptx-slide {
+    background: #e7eaf0;
+    padding: 12px;
+}
+
+.pptx-slide svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 4px 20px rgba(24, 32, 47, 0.12);
+}
+
+.pptx-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
 }

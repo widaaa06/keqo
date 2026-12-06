@@ -15,5 +15,11 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@e965/xlsx": "0.20.3",
+        "@office-kit/pptx": "0.30.0",
+        "@office-kit/pptx-preview": "0.23.0",
+        "docx-preview": "0.4.1"
     }
 }

@@ -7,7 +7,6 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\Process\ExecutableFinder;
 use Tests\TestCase;
 
 class TemplateUploadTest extends TestCase
@@ -75,7 +74,7 @@ class TemplateUploadTest extends TestCase
             'file_path' => $filePath,
         ]);
 
-        $response = $this->get(route('admin.templates.show', $template));
+        $response = $this->get(route('admin.templates.preview', $template));
 
         $response->assertOk();
         $response->assertHeaderContains('Content-Disposition', 'inline');
@@ -83,14 +82,8 @@ class TemplateUploadTest extends TestCase
         $response->assertHeader('Content-Type', 'application/pdf');
     }
 
-    public function test_admin_can_preview_an_office_template_inline_as_pdf(): void
+    public function test_admin_can_preview_a_docx_template_in_its_original_format(): void
     {
-        $binary = config('services.libreoffice.binary');
-
-        if (! is_file($binary) && ! (new ExecutableFinder)->find($binary)) {
-            $this->markTestSkipped('LibreOffice is required to preview Office templates.');
-        }
-
         Storage::fake('public');
         $filePath = 'templates/template-preview.docx';
         Storage::disk('public')->put(
@@ -103,13 +96,53 @@ class TemplateUploadTest extends TestCase
             'file_path' => $filePath,
         ]);
 
-        $response = $this->get(route('admin.templates.show', $template));
+        $response = $this->get(route('admin.templates.preview', $template));
 
-        $response->assertOk();
-        $response->assertHeader('Content-Type', 'application/pdf');
-        $response->assertHeaderContains('Content-Disposition', 'inline');
-        $response->assertStreamed();
-        $this->assertStringStartsWith('%PDF-', $response->streamedContent());
+        $response->assertOk()
+            ->assertSee('data-format="docx"', false)
+            ->assertSee(route('admin.templates.show', $template), false);
+
+        $this->get(route('admin.templates.show', $template))
+            ->assertOk()
+            ->assertHeader(
+                'Content-Type',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            )
+            ->assertHeaderContains('Content-Disposition', 'inline');
+    }
+
+    public function test_admin_can_preview_a_pptx_template_in_its_original_format(): void
+    {
+        Storage::fake('public');
+        $filePath = 'templates/presentation.pptx';
+        Storage::disk('public')->put($filePath, 'original pptx contents');
+        $template = Template::create([
+            'name' => 'Template Presentasi',
+            'category' => 'PowerPoint (.pptx)',
+            'file_path' => $filePath,
+        ]);
+
+        $this->get(route('admin.templates.preview', $template))
+            ->assertOk()
+            ->assertSee('data-format="pptx"', false)
+            ->assertSee(route('admin.templates.show', $template), false);
+    }
+
+    public function test_admin_can_preview_an_xlsx_template_in_its_original_format(): void
+    {
+        Storage::fake('public');
+        $filePath = 'templates/spreadsheet.xlsx';
+        Storage::disk('public')->put($filePath, 'original xlsx contents');
+        $template = Template::create([
+            'name' => 'Template Spreadsheet',
+            'category' => 'Excel (.xlsx)',
+            'file_path' => $filePath,
+        ]);
+
+        $this->get(route('admin.templates.preview', $template))
+            ->assertOk()
+            ->assertSee('data-format="xlsx"', false)
+            ->assertSee(route('admin.templates.show', $template), false);
     }
 
     public function test_viewing_a_template_with_a_missing_file_returns_not_found(): void

@@ -18,6 +18,15 @@ class AdminAccessTest extends TestCase
         $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
     }
 
+    public function test_login_page_renders_an_accessible_password_visibility_toggle(): void
+    {
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('id="password-toggle"', false)
+            ->assertSee('aria-label="Tampilkan kata sandi"', false)
+            ->assertSee('aria-pressed="false"', false);
+    }
+
     public function test_admin_can_login_and_logout(): void
     {
         User::factory()->create(['email' => 'a@keqo.id', 'password' => Hash::make('rahasia123'), 'role' => 'Administrator']);

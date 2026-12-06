@@ -1,4 +1,5 @@
 @extends('admin.layouts.app')
+
 @section('title', 'Template')
 
 @section('content')
@@ -34,7 +35,7 @@
         <span class="meta"><span class="tag {{ $t->css }}">{{ $t->category }}</span></span>
         <p class="desc">{{ $t->description ?: 'Tanpa deskripsi.' }}</p>
         @if ($t->file_path)
-          <a class="lnk" href="{{ route('admin.templates.show', $t) }}" target="_blank" rel="noopener">Lihat berkas</a>
+          <a class="lnk" href="{{ route('admin.templates.preview', $t) }}" target="_blank" rel="noopener">Lihat berkas</a>
         @else
           <span class="meta">Belum ada berkas</span>
         @endif
@@ -90,20 +91,38 @@
 @endsection
 
 @push('scripts')
+{{-- Data isian lama dititipkan di atribut HTML supaya tidak ada Blade di dalam tag script --}}
+@if ($errors->any() && old('_key'))
+  <div id="oldData" hidden
+       data-old="{{ json_encode([
+           'key'         => old('_key'),
+           'name'        => old('name'),
+           'category'    => old('category', 'Word (.docx)'),
+           'description' => old('description'),
+       ]) }}"></div>
+@endif
 <script>
 // simpan penanda mode agar dialog dibuka ulang bila validasi gagal
 document.addEventListener('click', e => {
-  const o = e.target.closest('[data-key]'); if (o) document.getElementById('formKey').value = o.dataset.key;
+  const o = e.target.closest('[data-key]');
+  if (o) document.getElementById('formKey').value = o.dataset.key;
 });
-@if ($errors->any() && old('_key'))
-  (() => {
-    const o = document.querySelector('[data-key="{{ old('_key') }}"]'); if (!o) return;
-    o.click();
-    const d = document.getElementById('dlgTpl');
-    d.querySelector('[name=name]').value = @json(old('name'));
-    d.querySelector('[name=category]').value = @json(old('category', 'Word (.docx)'));
-    d.querySelector('[name=description]').value = @json(old('description'));
-  })();
-@endif
+
+// buka ulang dialog dan isi ulang input bila validasi gagal
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('oldData');
+  if (!el) return;
+
+  const old = JSON.parse(el.dataset.old);
+  const btn = document.querySelector('[data-key="' + old.key + '"]');
+  if (!btn) return;
+
+  btn.click();
+
+  const d = document.getElementById('dlgTpl');
+  d.querySelector('[name=name]').value = old.name ?? '';
+  d.querySelector('[name=category]').value = old.category ?? 'Word (.docx)';
+  d.querySelector('[name=description]').value = old.description ?? '';
+});
 </script>
 @endpush

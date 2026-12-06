@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
         // Akun admin (FR-01.03). Ganti kata sandi sebelum dipakai sungguhan.
         User::updateOrCreate(
             ['email' => 'admin@keqo.id'],
-            ['name' => 'Wida Maulida', 'password' => Hash::make('admin123'), 'role' => 'Administrator', 'status' => 'Active']
+            ['name' => 'Admin Keko', 'password' => Hash::make('admin123'), 'role' => 'Administrator', 'status' => 'Active']
         );
 
         // Data contoh yang sudah ada tetap dipertahankan

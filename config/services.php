@@ -35,13 +35,4 @@ return [
         ],
     ],
 
-    'libreoffice' => [
-        'binary' => env(
-            'LIBREOFFICE_PATH',
-            PHP_OS_FAMILY === 'Windows'
-                ? 'C:\\Program Files\\LibreOffice\\program\\soffice.com'
-                : 'soffice',
-        ),
-    ],
-
 ];

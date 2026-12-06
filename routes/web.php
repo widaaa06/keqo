@@ -7,7 +7,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\TemplateController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
+Route::view('/', 'index');
 
 // FR-01.03 Login Admin
 Route::middleware('guest')->group(function () {
@@ -25,7 +25,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
 
     // FR-13 Kelola Template (tambah, ubah, hapus)
-    Route::resource('templates', TemplateController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+    Route::resource('templates', TemplateController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
+
+    // FR-13.04 Preview template (lihat berkas)
+    Route::get('/templates/{template}/preview', [TemplateController::class, 'preview'])
+        ->name('templates.preview')
+        ->middleware(['auth', 'admin']);
 
     // FR-14 Memantau Aktivitas Sistem
     Route::get('/aktivitas', [ActivityController::class, 'index'])->name('activity.index');
