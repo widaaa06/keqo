@@ -4,6 +4,26 @@
 @section('content')
 <div class="head">
   <h2>KEQO punya <em>{{ $totalTemplates }} template</em> dan {{ $activeUsers }} pengguna aktif saat ini.</h2>
+  <form id="pdf-report-form" method="GET" action="{{ route('admin.laporan.pdf') }}">
+    <button class="btn pri" type="submit" aria-busy="false">
+      <svg class="pdf-download-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M12 15V3"></path>
+      </svg>
+      <svg class="pdf-loading-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden>
+        <path d="M12 2v4"></path>
+        <path d="m16.2 7.8 2.8-2.8"></path>
+        <path d="M18 12h4"></path>
+        <path d="m16.2 16.2 2.8 2.8"></path>
+        <path d="M12 18v4"></path>
+        <path d="m4.9 19.1 2.9-2.9"></path>
+        <path d="M2 12h4"></path>
+        <path d="m4.9 4.9 2.9 2.9"></path>
+      </svg>
+      <span data-pdf-button-label>Unduh Laporan PDF</span>
+    </button>
+  </form>
 </div>
 
 <div class="stats">
@@ -55,3 +75,66 @@
   </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+const reportForm = document.getElementById('pdf-report-form');
+
+if (reportForm) {
+  const reportButton = reportForm.querySelector('button');
+  const buttonLabel = reportForm.querySelector('[data-pdf-button-label]');
+  const downloadIcon = reportForm.querySelector('.pdf-download-icon');
+  const loadingIcon = reportForm.querySelector('.pdf-loading-icon');
+
+  reportForm.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    if (reportButton.disabled) {
+      return;
+    }
+
+    reportButton.disabled = true;
+    reportButton.setAttribute('aria-busy', 'true');
+    buttonLabel.textContent = 'Membuat PDF...';
+    downloadIcon.hidden = true;
+    loadingIcon.hidden = false;
+    loadingIcon.classList.add('pdf-spinner');
+
+    try {
+      const response = await fetch(reportForm.action, {
+        headers: { Accept: 'application/pdf' },
+        credentials: 'same-origin',
+      });
+
+      if (!response.ok || !response.headers.get('content-type')?.includes('application/pdf')) {
+        throw new Error('Respons laporan PDF tidak valid.');
+      }
+
+      const blob = await response.blob();
+      const disposition = response.headers.get('content-disposition') || '';
+      const filenameMatch = disposition.match(/filename="?([^";]+)"?/i);
+      const filename = filenameMatch ? filenameMatch[1] : 'Laporan-Keqo.pdf';
+      const url = URL.createObjectURL(blob);
+      const downloadLink = document.createElement('a');
+
+      downloadLink.href = url;
+      downloadLink.download = filename;
+      document.body.append(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      console.error('Gagal mengunduh laporan PDF.', error);
+      toast('Laporan PDF gagal dibuat. Silakan coba lagi.');
+    } finally {
+      reportButton.disabled = false;
+      reportButton.setAttribute('aria-busy', 'false');
+      buttonLabel.textContent = 'Unduh Laporan PDF';
+      downloadIcon.hidden = false;
+      loadingIcon.hidden = true;
+      loadingIcon.classList.remove('pdf-spinner');
+    }
+  });
+}
+</script>
+@endpush

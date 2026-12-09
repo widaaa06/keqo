@@ -208,6 +208,7 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 32px;
     background: #171a2d;
     color: #fff;
     padding: clamp(28px, 5vw, 64px);
@@ -218,28 +219,38 @@ a {
     position: absolute;
     width: 420px;
     height: 420px;
-    right: -180px;
-    bottom: -220px;
+    right: -120px;
+    bottom: -180px;
     border: 70px solid rgba(255, 255, 255, 0.045);
     border-radius: 50%;
 }
 
+.stage-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 34rem;
+    padding-bottom: 220px;
+}
+
 .stage h1 {
-    max-width: 11ch;
-    font-size: clamp(38px, 5vw, 68px);
+    max-width: 12ch;
+    font-size: clamp(36px, 4.4vw, 58px);
     font-weight: 800;
+    line-height: 1.08;
+    text-wrap: balance;
 }
 
 .stage p {
-    max-width: 38ch;
-    margin: 18px 0 0;
+    max-width: 34ch;
+    margin: 14px 0 0;
     color: #bdc4d5;
-    font-size: 17px;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 .logo {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     font: 800 28px "Bricolage Grotesque", system-ui, sans-serif;
     letter-spacing: -0.04em;
 }
@@ -250,10 +261,12 @@ a {
 
 .sheets {
     position: absolute;
-    right: -16px;
-    bottom: -38px;
-    width: 380px;
-    height: 360px;
+    right: 24px;
+    bottom: -8px;
+    width: 320px;
+    height: 300px;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .sheet {
@@ -304,6 +317,27 @@ a {
 .formbox .btn {
     width: 100%;
     min-height: 46px;
+}
+
+.formbox .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+    transform: none;
+}
+
+.captcha-block {
+    margin-bottom: 12px;
+}
+
+.captcha-widget {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.captcha-error {
+    min-height: 0;
+    margin: 8px 0 0;
 }
 
 /* Admin shell */
@@ -397,6 +431,27 @@ main {
 .head h2 em {
     color: var(--ac);
     font-style: normal;
+}
+
+#pdf-report-form .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#pdf-report-form .btn:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.pdf-spinner {
+    animation: pdf-spin 800ms linear infinite;
+}
+
+@keyframes pdf-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .tools {
@@ -867,17 +922,29 @@ dd {
     }
 
     .stage {
-        min-height: 290px;
+        min-height: 320px;
         padding: 28px;
+        gap: 20px;
+    }
+
+    .stage-copy {
+        max-width: 100%;
+        padding-bottom: 180px;
     }
 
     .stage h1 {
-        max-width: 12ch;
+        max-width: 14ch;
         font-size: 42px;
     }
 
+    .stage p {
+        max-width: 40ch;
+    }
+
     .sheets {
-        transform: scale(0.65);
+        right: 8px;
+        bottom: -20px;
+        transform: scale(0.72);
         transform-origin: bottom right;
     }
 
@@ -926,10 +993,22 @@ dd {
 
 @media (max-width: 540px) {
     .stage {
-        min-height: 240px;
+        min-height: 220px;
     }
 
-    .stage p,
+    .stage-copy {
+        padding-bottom: 0;
+    }
+
+    .stage h1 {
+        max-width: 100%;
+        font-size: 36px;
+    }
+
+    .stage p {
+        max-width: 100%;
+    }
+
     .sheets {
         display: none;
     }

@@ -20,6 +20,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/laporan/pdf', [DashboardController::class, 'pdf'])->name('laporan.pdf');
 
     // FR-12 Melihat Data Pengguna (hanya baca)
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
