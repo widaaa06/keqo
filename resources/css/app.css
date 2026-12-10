@@ -7,3 +7,77 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.landing-page {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.document-stack {
+    position: absolute;
+    right: -120px;
+    bottom: -250px;
+    width: 440px;
+    height: 430px;
+    pointer-events: none;
+}
+
+.document-stack__card {
+    position: absolute;
+    bottom: 30px;
+    width: min(230px, 62vw);
+    height: 292px;
+    padding: 22px;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 16px;
+    box-shadow: 0 24px 50px rgb(0 0 0 / 28%);
+    animation: document-appear 700ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.document-stack__word {
+    left: 0;
+    background: #3975d6;
+    transform: rotate(-9deg);
+    animation-delay: 80ms;
+}
+
+.document-stack__excel {
+    left: 100px;
+    bottom: 78px;
+    background: #14866a;
+    transform: rotate(-1deg);
+    animation-delay: 180ms;
+}
+
+.document-stack__powerpoint {
+    left: 200px;
+    bottom: 126px;
+    background: #d66b32;
+    transform: rotate(8deg);
+    animation-delay: 280ms;
+}
+
+@keyframes document-appear {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .document-stack {
+        right: -12px;
+        bottom: -110px;
+        width: 440px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .document-stack__card {
+        animation: none;
+    }
+}

@@ -9,83 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        .document-stack {
-            position: absolute;
-            right: -120px;
-            bottom: -250px;
-            width: 440px;
-            height: 430px;
-            pointer-events: none;
-        }
-
-        .document-stack__card {
-            position: absolute;
-            bottom: 30px;
-            width: min(230px, 62vw);
-            height: 292px;
-            padding: 22px;
-            border: 1px solid rgb(255 255 255 / 18%);
-            border-radius: 16px;
-            box-shadow: 0 24px 50px rgb(0 0 0 / 28%);
-            animation: document-appear 700ms cubic-bezier(.2, .75, .25, 1) both;
-        }
-
-        .document-stack__word {
-            left: 0;
-            background: #3975d6;
-            transform: rotate(-9deg);
-            animation-delay: 80ms;
-        }
-
-        .document-stack__excel {
-            left: 100px;
-            bottom: 78px;
-            background: #14866a;
-            transform: rotate(-1deg);
-            animation-delay: 180ms;
-        }
-
-        .document-stack__powerpoint {
-            left: 200px;
-            bottom: 126px;
-            background: #d66b32;
-            transform: rotate(8deg);
-            animation-delay: 280ms;
-        }
-
-        @@keyframes document-appear {
-            from {
-                opacity: 0;
-                translate: 0 24px;
-            }
-
-            to {
-                opacity: 1;
-                translate: 0 0;
-            }
-        }
-
-        @@media (min-width: 1024px) {
-            .document-stack {
-                right: -12px;
-                bottom: -110px;
-                width: 440px;
-            }
-        }
-
-        @@media (prefers-reduced-motion: reduce) {
-            .document-stack__card {
-                animation: none;
-            }
-        }
-    </style>
 </head>
-<body class="bg-white font-sans antialiased text-slate-900" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+<body class="landing-page bg-white font-sans antialiased text-slate-900">
     <section id="beranda" class="relative isolate min-h-[760px] overflow-hidden bg-[#161a2e] text-white lg:min-h-[650px]">
         <div class="pointer-events-none absolute -right-36 -top-48 h-[440px] w-[440px] rounded-full border-[64px] border-white/[0.04]"></div>
         <header class="relative z-20 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-6 sm:px-8 lg:px-12">
