@@ -14,13 +14,13 @@
     <section id="beranda" class="relative isolate min-h-[760px] overflow-hidden bg-[#161a2e] text-white lg:min-h-[650px]">
         <div class="pointer-events-none absolute -right-36 -top-48 h-[440px] w-[440px] rounded-full border-[64px] border-white/[0.04]"></div>
         <header class="relative z-20 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-6 sm:px-8 lg:px-12">
-            <a href="{{ url('/') }}" class="text-xl font-extrabold tracking-[-0.06em] text-white sm:text-2xl" aria-label="KEQO Admin, beranda">
-                keqo<span class="text-[#8b83ff]">.</span>admin
+            <a href="{{ url('/') }}" class="text-xl font-extrabold tracking-[-0.06em] text-white sm:text-2xl" aria-label="KEQO, beranda">
+                keqo
             </a>
             <nav aria-label="Navigasi utama" class="order-3 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-300 sm:order-none sm:w-auto">
                 <a href="#workspace" class="hover:text-white">Workspace</a>
                 <a href="#fitur" class="hover:text-white">Fitur</a>
-                <a href="#admin" class="hover:text-white">Admin</a>
+                <a href="#tentang" class="hover:text-white">Tentang</a>
             </nav>
             <a href="{{ url('/login') }}" class="rounded-lg bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500">Masuk</a>
         </header>
@@ -38,7 +38,7 @@
                     <a href="{{ url('/login') }}" class="rounded-lg bg-[#4f46e5] px-6 py-3 text-sm font-bold text-white hover:bg-indigo-500">Masuk</a>
                     <a href="#fitur" class="rounded-lg border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">Lihat fitur</a>
                 </div>
-                <p class="mt-5 text-xs leading-5 text-slate-400 sm:text-sm">Masuk dengan akun admin yang diberikan pihak berwenang.</p>
+                <p class="mt-5 text-xs leading-5 text-slate-400 sm:text-sm">Masuk ke akunmu dan lanjutkan pekerjaan di KEQO.</p>
             </div>
 
             <div class="document-stack" aria-hidden="true">
@@ -149,24 +149,24 @@
         </div>
     </section>
 
-    <section id="admin" class="scroll-mt-8 bg-[#161a2e] px-6 py-20 text-white sm:px-8 lg:px-12 lg:py-24">
+    <section id="tentang" class="scroll-mt-8 bg-[#161a2e] px-6 py-20 text-white sm:px-8 lg:px-12 lg:py-24">
         <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-                <p class="text-sm font-bold uppercase tracking-[0.18em] text-indigo-300">Panel admin</p>
-                <h2 class="mt-3 max-w-xl text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Kelola KEQO dari satu tempat.</h2>
+                <p class="text-sm font-bold uppercase tracking-[0.18em] text-indigo-300">Tentang KEQO</p>
+                <h2 class="mt-3 max-w-xl text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Semua kebutuhan kerja dalam satu workspace.</h2>
                 <ul class="mt-8 grid gap-4 text-slate-300 sm:grid-cols-3">
-                    <li class="border-t border-white/15 pt-4"><span class="font-semibold text-white">Data pengguna</span><br>Kelola informasi akun.</li>
-                    <li class="border-t border-white/15 pt-4"><span class="font-semibold text-white">Template</span><br>Atur template workspace.</li>
-                    <li class="border-t border-white/15 pt-4"><span class="font-semibold text-white">Aktivitas sistem</span><br>Pantau aktivitas KEQO.</li>
+                    <li class="border-t border-white/15 pt-4"><span class="font-semibold text-white">Dokumen</span><br>Tulis dan rapikan ide dengan lebih mudah.</li>
+                    <li class="border-t border-white/15 pt-4"><span class="font-semibold text-white">Data</span><br>Olah informasi dan temukan insight.</li>
+                    <li class="border-t border-white/15 pt-4"><span class="font-semibold text-white">Presentasi</span><br>Susun ide menjadi materi yang menarik.</li>
                 </ul>
             </div>
-            <a href="{{ url('/login') }}" class="inline-flex w-fit items-center justify-center rounded-lg bg-[#4f46e5] px-6 py-3 text-sm font-bold text-white hover:bg-indigo-500">Masuk sebagai admin</a>
+            <a href="{{ url('/login') }}" class="inline-flex w-fit items-center justify-center rounded-lg bg-[#4f46e5] px-6 py-3 text-sm font-bold text-white hover:bg-indigo-500">Masuk ke KEQO</a>
         </div>
     </section>
 
     <footer class="bg-white px-6 py-7 text-sm text-slate-500 sm:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <a href="{{ url('/') }}" class="font-extrabold tracking-[-0.05em] text-slate-900">keqo<span class="text-indigo-600">.</span>admin</a>
+            <a href="{{ url('/') }}" class="font-extrabold tracking-[-0.05em] text-slate-900">keqo</a>
             <p>Knowledge &amp; Efficiency for Quality Output.</p>
         </div>
     </footer>
