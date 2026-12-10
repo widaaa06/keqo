@@ -40,7 +40,7 @@
   </form>
 </dialog>
 
-<div id="toast" role="status"></div>
+<div id="toast" role="status" data-message="{{ session('success') }}"></div>
 <script>
 const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on');
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
@@ -62,7 +62,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
   if (e.target.tagName === 'DIALOG') e.target.close();
 });
-@if (session('success')) toast(@json(session('success'))); @endif
+const initialMessage = document.getElementById('toast').dataset.message;
+if (initialMessage) toast(initialMessage);
 </script>
 @stack('scripts')
 </body>
